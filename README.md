@@ -1,60 +1,62 @@
-# P1: محطة طقس بالأردوينو
+# P1: Arduino Weather Station
 
-محطة طقس على Arduino UNO R3 تعرض الوقت والتاريخ والحرارة والرطوبة على شاشة LCD1602.
+[العربية](README.ar.md)
+
+A weather station for the Arduino UNO R3 that shows the time, date, temperature and humidity on an LCD1602 display.
 
 ```
 13:45:09  20/12
 T:24.0°C H:45%
 ```
 
-## الملفات
+## Files
 
-| المسار | الوصف |
+| Path | Description |
 |---|---|
-| `weather_station/` | الكود للقطع الحقيقية (DHT11 و RTC DS1307) |
-| `weather_station_tinkercad/` | نسخة للمحاكاة في Tinkercad |
-| `docs/` | رسمة التوصيلات (PNG و SVG) |
+| `weather_station/` | Sketch for the real hardware (DHT11 and DS1307 RTC) |
+| `weather_station_tinkercad/` | Version for the Tinkercad simulator |
+| `docs/` | Wiring diagram (PNG and SVG) |
 
-## القطع
+## Parts
 
 - Arduino UNO R3
-- شاشة LCD1602 (توصيل متوازي، بدون I2C)
-- حساس DHT11
-- موديول RTC DS1307
-- مقاومة متغيرة 10kΩ ومقاومة 220Ω
-- بريدبورد وأسلاك
+- LCD1602 display (parallel, not I2C)
+- DHT11 temperature and humidity sensor
+- DS1307 RTC module
+- 10kΩ potentiometer and a 220Ω resistor
+- Breadboard and jumper wires
 
-## التوصيلات
+## Wiring
 
-![رسمة التوصيلات](docs/wiring-diagram.png)
+![Wiring diagram](docs/wiring-diagram.png)
 
-| القطعة | الرجل | الأردوينو |
+| Part | Pin | Arduino |
 |---|---|---|
 | LCD | RS | 7 |
 | LCD | E | 8 |
 | LCD | D4, D5, D6, D7 | 9, 10, 11, 12 |
 | LCD | VSS, RW, K | GND |
 | LCD | VDD | 5V |
-| LCD | A | 5V عن طريق مقاومة 220Ω |
-| LCD | V0 | الرجل الوسطى للمقاومة المتغيرة (طرفاها على 5V و GND) |
+| LCD | A | 5V through the 220Ω resistor |
+| LCD | V0 | Potentiometer middle pin (outer pins to 5V and GND) |
 | DHT11 | S | 2 |
 | DHT11 | + / - | 5V / GND |
 | RTC | SDA | A4 |
 | RTC | SCL | A5 |
 | RTC | VCC / GND | 5V / GND |
 
-## التشغيل
+## Getting started
 
-1. ثبّت من Library Manager في Arduino IDE مكتبتي **DHT sensor library** و **RTClib** (من Adafruit)، واختر Install All.
-2. افتح `weather_station/weather_station.ino`.
-3. اختر اللوحة Arduino Uno والمنفذ، ثم اضغط Upload.
+1. In the Arduino IDE Library Manager, install **DHT sensor library** and **RTClib** (both by Adafruit), and choose Install All when asked about dependencies.
+2. Open `weather_station/weather_station.ino`.
+3. Select the Arduino Uno board and its port, then click Upload.
 
-إذا نورت الشاشة بدون كلام، لف المقاومة المتغيرة حتى يوضح النص.
+If the display lights up but shows no text, turn the potentiometer until the text is clear.
 
-## نسخة Tinkercad
+## Tinkercad version
 
-Tinkercad ما فيه DHT11 ولا DS1307، لذلك تستخدم هذه النسخة:
+Tinkercad has no DHT11 or DS1307, so this version uses:
 
-- TMP36 على A0 للحرارة
-- مقاومة متغيرة على A1 تحاكي الرطوبة
-- ساعة محسوبة من `millis()` بدل RTC
+- A TMP36 on A0 for temperature
+- A potentiometer on A1 to simulate humidity
+- A clock based on `millis()` instead of the RTC
