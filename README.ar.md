@@ -55,6 +55,8 @@ T:24.0°C H:45%
 
 ## نسخة Tinkercad
 
+[افتح المحاكاة في Tinkercad](https://www.tinkercad.com/things/5Go0Mf7WP7K-weather-station?sharecode=aZ_NQB-c5_qQXURTjLmCJbnJBaAP-VzeIXVAZe6fa2Q)
+
 Tinkercad ما فيه DHT11 ولا DS1307، لذلك تستخدم هذه النسخة:
 
 - TMP36 على A0 للحرارة

@@ -55,6 +55,8 @@ If the display lights up but shows no text, turn the potentiometer until the tex
 
 ## Tinkercad version
 
+[Open the simulation in Tinkercad](https://www.tinkercad.com/things/5Go0Mf7WP7K-weather-station?sharecode=aZ_NQB-c5_qQXURTjLmCJbnJBaAP-VzeIXVAZe6fa2Q)
+
 Tinkercad has no DHT11 or DS1307, so this version uses:
 
 - A TMP36 on A0 for temperature
