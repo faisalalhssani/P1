@@ -1,15 +1,15 @@
 /*
-  محطة طقس - Elegoo UNO R3
-  DHT11 (حرارة ورطوبة) + RTC DS1307 (الوقت والتاريخ) + LCD1602
+  Weather station - Elegoo UNO R3
+  DHT11 (temperature and humidity) + RTC DS1307 (time and date) + LCD1602
 
-  المكتبات (من Library Manager):
+  Libraries (from Library Manager):
     - DHT sensor library  (Adafruit)  + Adafruit Unified Sensor
     - RTClib              (Adafruit)
-    - LiquidCrystal       (موجودة مع Arduino IDE)
+    - LiquidCrystal       (included with Arduino IDE)
 
-  التوصيلات:
-    LCD: RS=7  E=8  D4=9  D5=10  D6=11  D7=12  (RW على GND، V0 على وسط البوتنشيوميتر)
-    DHT11: S (الإشارة) = 2
+  Wiring:
+    LCD: RS=7  E=8  D4=9  D5=10  D6=11  D7=12  (RW to GND, V0 to potentiometer middle pin)
+    DHT11: S (signal) = 2
     RTC:   SDA = A4   SCL = A5
 */
 
@@ -24,7 +24,7 @@ LiquidCrystal lcd(7, 8, 9, 10, 11, 12);
 DHT dht(DHTPIN, DHTTYPE);
 RTC_DS1307 rtc;
 
-// رمز الدرجة °
+// Degree symbol °
 byte degreeChar[8] = {
   0b00110, 0b01001, 0b01001, 0b00110,
   0b00000, 0b00000, 0b00000, 0b00000
@@ -34,7 +34,7 @@ unsigned long lastDhtRead = 0;
 float temperature = NAN;
 float humidity = NAN;
 
-void print2(int v) {          // يطبع الرقم بخانتين: 5 -> 05
+void print2(int v) {          // Prints a number with two digits: 5 -> 05
   if (v < 10) lcd.print('0');
   lcd.print(v);
 }
@@ -56,7 +56,7 @@ void setup() {
     while (true) {}
   }
 
-  // أول مرة (أو إذا طلعت البطارية) يضبط الساعة على وقت رفع الكود
+  // First run (or after the battery was removed): set the clock to the compile time
   if (!rtc.isrunning()) {
     rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));
   }
@@ -66,7 +66,7 @@ void setup() {
 }
 
 void loop() {
-  // DHT11 بطيء: نقرأه كل ثانيتين
+  // DHT11 is slow: read it every 2 seconds
   if (millis() - lastDhtRead >= 2000 || lastDhtRead == 0) {
     lastDhtRead = millis();
     float h = dht.readHumidity();
@@ -83,7 +83,7 @@ void loop() {
 
   DateTime now = rtc.now();
 
-  // السطر الأول: 13:45:09  20/12
+  // Line 1: 13:45:09  20/12
   lcd.setCursor(0, 0);
   print2(now.hour());   lcd.print(':');
   print2(now.minute()); lcd.print(':');
@@ -92,7 +92,7 @@ void loop() {
   print2(now.day());    lcd.print('/');
   print2(now.month());
 
-  // السطر الثاني: T:24.0°C H:45%
+  // Line 2: T:24.0°C H:45%
   lcd.setCursor(0, 1);
   if (isnan(temperature)) {
     lcd.print("Sensor error... ");
